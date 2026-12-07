@@ -1,0 +1,20 @@
+# workspace base .gitignore (tools/workspace/templates/python)
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.log.*
+*.bak
+*.bak-*
+.DS_Store
+.claude/worktrees/
+data/
+logs/
+.ruff_cache/
+.pytest_cache/
+tempCodeRunnerFile.py
+.venv*/
