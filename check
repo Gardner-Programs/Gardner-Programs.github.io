@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Verify the Pages site. Contract: ~/Code/docs/CONVENTIONS.md "./check".
+set -euo pipefail
+cd "$(dirname "$0")"
+# shellcheck source=/dev/null
+source "$HOME/Code/tools/workspace/lib/check.sh"
+check_sh
+step "html head (lang, title, viewport)"
+bad=0
+for f in *.html; do
+  for pat in '<html lang' '<title>' 'name="viewport"'; do
+    if ! grep -q -- "$pat" "$f"; then echo "$f: missing $pat"; bad=1; fi
+  done
+done
+[ "$bad" -eq 0 ]
+pass
